@@ -43,14 +43,20 @@ The lockfile uses Electron 45.2.1 and Playwright 1.65.1. The recorder uses
 private Playwright APIs. The regression suite exercises real recording,
 locator picking and replay with the Browser library after an upgrade.
 
-DOMPurify is pinned to 3.4.18, newer than 3.4.17, the patched version listed in
-[GHSA-cg2g-xh64-v4q7](https://github.com/cure53/DOMPurify/security/advisories/GHSA-cg2g-xh64-v4q7).
+DOMPurify is pinned to 3.5.0, the patched version listed in
+[GHSA-hrxw-jjj6-2g2j](https://github.com/advisories/GHSA-hrxw-jjj6-2g2j).
 Monaco imports a vendored sanitizer, so updating the npm dependency alone would
 leave that copy in the editor. The build replaces the vendored import with the
 pinned package. `editorBuild.test.js` inspects the actual bundle inputs to verify
 the replacement. See [Architecture](architecture.md#build-and-packaging).
 
 ## Verification
+
+The Windows checks for Keywright 0.7.1 passed on 2026-12-07 on Node.js 24.16.0 and
+Python 3.13.14, with DOMPurify 3.5.0: a clean `npm ci` installed 27 packages, the
+complete audit and `npm audit --omit=dev` reported zero findings,
+`setup.bat --check --no-pause` passed, both example Browser tests passed, and the
+regression suite passed 433 Node and 37 desktop UI tests with zero skips.
 
 The Windows checks for Keywright 0.7.0 passed on 2026-11-25 on Node.js 24.16.0 and
 Python 3.13.14: a clean `npm ci` installed 27 packages, the complete audit and

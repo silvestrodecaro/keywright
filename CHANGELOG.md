@@ -3,7 +3,13 @@
 Notable changes to Keywright. Each version is a Git tag such as `v0.1.0` that you
 run from source; there are no installers yet.
 
-## Unreleased
+## 0.7.1 - 2026-12-07
+
+### Security
+
+- DOMPurify is 3.5.0, which fixes
+  [GHSA-hrxw-jjj6-2g2j](https://github.com/advisories/GHSA-hrxw-jjj6-2g2j). The
+  editor uses this copy in place of the one bundled with Monaco.
 
 ### Fixed
 
