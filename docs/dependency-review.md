@@ -39,11 +39,12 @@ a new dependency review and checks of the packaged app, signing and update path.
 
 ## Editor dependencies
 
-The lockfile uses Electron 45.2.1 and Playwright 1.65.1. The recorder uses
-private Playwright APIs. The regression suite exercises real recording,
-locator picking and replay with the Browser library after an upgrade.
+The lockfile uses Electron 45.6.1 and Playwright 1.65.2. The recorder and the UI
+test runner share one `playwright-core` copy. The recorder uses private Playwright
+APIs. The regression suite exercises real recording, locator picking and replay
+with the Browser library after an upgrade.
 
-DOMPurify is pinned to 3.5.0, the patched version listed in
+DOMPurify is pinned to 3.5.1, newer than 3.5.0, the patched version listed in
 [GHSA-hrxw-jjj6-2g2j](https://github.com/advisories/GHSA-hrxw-jjj6-2g2j).
 Monaco imports a vendored sanitizer, so updating the npm dependency alone would
 leave that copy in the editor. The build replaces the vendored import with the
@@ -51,6 +52,17 @@ pinned package. `editorBuild.test.js` inspects the actual bundle inputs to verif
 the replacement. See [Architecture](architecture.md#build-and-packaging).
 
 ## Verification
+
+On 2026-12-07 Electron 45.6.1, Playwright 1.65.2, Monaco 0.58.0, DOMPurify 3.5.1,
+Biome 2.6.10 and Browser library 21.1.0 were checked together on Node.js 24.16.0
+and Python 3.13.14: a clean `npm ci` installed 27 packages, the complete audit and
+`npm audit --omit=dev` reported zero findings, 27 packages had verified registry
+signatures, both example Browser tests passed, and the regression suite passed 433
+Node and 37 desktop UI tests with zero skips. Playwright 1.65.2 changes only its
+bundled `cross-spawn` and the trace viewer bundle; its Chromium build is the same
+as 1.65.1. The Electron executable was compared with the official archive and
+scanned with Defender, see
+[Troubleshooting](troubleshooting.md#antivirus-detects-electronexe).
 
 The Windows checks for Keywright 0.7.1 passed on 2026-12-07 on Node.js 24.16.0 and
 Python 3.13.14, with DOMPurify 3.5.0: a clean `npm ci` installed 27 packages, the
