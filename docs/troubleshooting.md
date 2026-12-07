@@ -113,7 +113,9 @@ retrying. Current dependency audit findings are recorded in the
 
 Microsoft Defender may quarantine `node_modules\electron\dist\electron.exe` as
 **Trojan:Win32/Cinjo.O!cl**. On 2026-11-02 Microsoft reviewed the Electron 45.2.1
-sample, classified it as **Not malware** and removed the detection. To recover:
+sample, classified it as **Not malware** and removed the detection. Keywright now
+uses Electron 45.6.1. On 2026-12-07 a local Defender scan of that executable found
+no threats; Microsoft has not reviewed this version. To recover from a detection:
 
 1. In **Windows Security → Virus & threat protection → Protection updates**, choose
    **Check for updates** and wait for it to finish.
@@ -151,17 +153,24 @@ Get-AuthenticodeSignature .\node_modules\electron\dist\electron.exe | Select-Obj
 
 If the executable is quarantined, the first two commands report a missing file.
 
-The local Windows x64 review on 2026-11-02 compared Electron 45.2.1 with its
-[official archive checksums](https://github.com/electron/electron/releases/download/v45.2.1/SHASUMS256.txt).
+The local Windows x64 check on 2026-12-07 compared Electron 45.6.1 with its
+[official archive checksums](https://github.com/electron/electron/releases/download/v45.6.1/SHASUMS256.txt).
 The installed executable matched the copy inside the verified archive. Its SHA-256 was:
 
 ```text
-32e357fc856feadd1e51531f47811d2621483e5a58815eb4999154d7c9baea3b
+31ad458e4d8d04164652574f4cbf9cf05e3e661975110e58585bbdcd1b035f32
 ```
 
-That copy returned `NotSigned` from the Authenticode check. Microsoft's
-**Not malware** verdict covers this submitted sample. Report new detections
-through [Microsoft's file analysis submission process](https://www.microsoft.com/en-us/wdsi/filesubmission).
+That copy returned `NotSigned` from the Authenticode check. A Defender custom scan
+of the file with security intelligence 1.463.649.0 reported no threats. A later
+signature update can still detect it.
+
+The earlier review compared Electron 45.2.1 with its
+[official archive checksums](https://github.com/electron/electron/releases/download/v45.2.1/SHASUMS256.txt)
+on 2026-11-02. That executable, SHA-256
+`32e357fc856feadd1e51531f47811d2621483e5a58815eb4999154d7c9baea3b`, is the sample
+covered by Microsoft's **Not malware** verdict. Report new detections through
+[Microsoft's file analysis submission process](https://www.microsoft.com/en-us/wdsi/filesubmission).
 
 Start never downloads a missing Electron runtime. Setup also stops before
 reinstallation if it finds an existing runtime's version file but no executable.

@@ -469,7 +469,7 @@ they need their own web workers, which are not shipped. Files of these languages
 their syntax colors. JSON keeps its service and worker.
 `editorBuild.test.js` checks that every bundled service has a worker.
 
-Monaco 0.57.0 imports a vendored DOMPurify copy rather than its declared npm
+Monaco 0.58.0 imports a vendored DOMPurify copy rather than its declared npm
 dependency. The build replaces that one import in `domSanitize.js` with the pinned
 DOMPurify package. The npm override keeps Monaco's dependency tree aligned with
 that package. Updating the lockfile alone would leave the vendored sanitizer in

@@ -3,6 +3,14 @@
 Notable changes to Keywright. Each version is a Git tag such as `v0.1.0` that you
 run from source; there are no installers yet.
 
+## Unreleased
+
+### Changed
+
+- Keywright runs on Electron 45.6.1 (Chromium 156.0.8078.129) and the recorder on
+  Playwright 1.65.2, which uses the same Chromium build as 1.65.1. The editor uses
+  Monaco 0.58.0 and DOMPurify 3.5.1. Integration tests use Browser library 21.1.0.
+
 ## 0.7.1 - 2026-12-07
 
 ### Security
